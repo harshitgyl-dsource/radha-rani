@@ -229,36 +229,60 @@
     /* === Carousel Logic === */
     const slides = document.querySelector('.slides');
     const slideImages = document.querySelectorAll('.slides img');
-    let index = 0; // Tracks current slide
+    let index = 0; 
+    let autoSlide;
+    const totalSlides = slideImages.length;
+
+    function showSlide(i) {
+      slides.style.transition = "transform 0.5s ease";
+      slides.style.transform = `translateX(${-i * 100}%)`;
+    }
 
     // Next button event
     document.querySelector('.next').addEventListener('click', () => {
-      index = (index + 1) % slideImages.length; // Loop back to first image
-      slides.style.transform = `translateX(${-index * 100}%)`; // Shift slides
+      index = (index + 1) % totalSlides;
+      showSlide(index);
+      resetAutoplay();
     });
 
     // Previous button event
     document.querySelector('.prev').addEventListener('click', () => {
-      index = (index - 1 + slideImages.length) % slideImages.length; // Wrap around
-      slides.style.transform = `translateX(${-index * 100}%)`;
+      index = (index - 1 + totalSlides) % totalSlides;
+      showSlide(index);
+      resetAutoplay();
     });
+
+    // Autoplay every 4 seconds (infinite loop)
+    function startAutoplay() {
+      autoSlide = setInterval(() => {
+        index = (index + 1) % totalSlides;
+        showSlide(index);
+      }, 4000);
+    }
+
+    function resetAutoplay() {
+      clearInterval(autoSlide);
+      startAutoplay();
+    }
+
+    startAutoplay();
 
     /* === Music Toggle Logic === */
     const music = document.getElementById("bgMusic");
     const musicBtn = document.getElementById("musicBtn");
-    let playing = false; // Track music state
+    let playing = false;
 
     musicBtn.addEventListener("click", () => {
       if (!playing) {
-        music.play(); // Play background music
-        musicBtn.textContent = "🔊 Pause Music"; // Update button label
-        musicBtn.setAttribute("aria-pressed","true"); // Accessibility update
+        music.play();
+        musicBtn.textContent = "🔊 Pause Music";
+        musicBtn.setAttribute("aria-pressed","true");
       } else {
-        music.pause(); // Pause music
+        music.pause();
         musicBtn.textContent = "🔇 Play Music";
         musicBtn.setAttribute("aria-pressed","false");
       }
-      playing = !playing; // Toggle state
+      playing = !playing;
     });
   </script>
 </body>
