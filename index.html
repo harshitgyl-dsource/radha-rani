@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Radha Krishna — Janmashtami Presentation</title>
+
+  <!--
+    Single-file page:
+    - Top: "Skip to content" link (for keyboard / screen-reader users)
+    - Header: carousel (4 slides) with autoplay, keyboard controls, prev/next
+    - Background music with Mute / Unmute button
+    - Main region: contains the Hindi message (poem). THIS TEXT IS IN HINDI ONLY.
+    - After the message: a button navigates to yatra.html
+    - All code (HTML/CSS/JS) is in this one file
+  -->
+
+  <style>
+    /* ---------------------------
+       Global layout and utilities
+       --------------------------- */
+    :root{
+      --bg:#faf8f5;
+      --card:#fff;
+      --accent:#4b3b8a;
+      --muted:#666;
+    }
+    html,body{height:100%;margin:0;font-family:Inter, system-ui, Arial, sans-serif;background:var(--bg);color:#222}
+    a.skip-link{
+      position:fixed;left:8px;top:8px;background:#111;color:#fff;padding:8px 12px;border-radius:4px;z-index:1000;
+      transform:translateY(-120%);transition:transform .18s ease;
+    }
+    a.skip-link:focus{transform:translateY(0);outline:3px solid #ffd54f}
+    .container{max-width:1000px;margin:26px auto;padding:18px}
+
+    /* ---------------------------
+       Header / Carousel area
+       --------------------------- */
+    header{display:grid;gap:12px;align-items:start}
+    .carousel{
+      position:relative;
+      border-radius:12px;
+      overflow:hidden;
+      background:linear-gradient(180deg,#fff,#f3f1ff);
+      box-shadow:0 8px 24px rgba(31,31,31,.08);
+      height:320px;
+    }
+    .slides{height:100%;white-space:nowrap;display:flex;transition:transform .7s ease}
+    .slide{
+      flex:0 0 100%;
+      display:flex;align-items:center;justify-content:center;
+      position:relative;
+    }
+    .slide img{
+      width:100%;height:100%;object-fit:cover;display:block;
+    }
+    /* overlay caption area (optional) */
+    .slide .caption{
+      position:absolute;left:12px;bottom:12px;background:rgba(0,0,0,.35);color:#fff;padding:8px 12px;border-radius:6px;
+      font-size:14px;
+    }
+
+    /* carousel controls */
+    .controls{
+      position:absolute;inset:0;display:flex;align-items:center;justify-content:space-between;padding:8px;
+      pointer-events:none;
+    }
+    .controls button{
+      pointer-events:auto;
+      background:rgba(255,255,255,.85);border:0;padding:8px 10px;border-radius:8px;cursor:pointer;
+      box-shadow:0 4px 8px rgba(0,0,0,.08);
+    }
+    .indicators{
+      position:absolute;left:50%;transform:translateX(-50%);bottom:10px;display:flex;gap:8px;
+    }
+    .indicator{
+      width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.7);border:1px solid rgba(0,0,0,.08);
+      cursor:pointer;
+    }
+    .indicator[aria-current="true"]{background:var(--accent);border-color:transparent}
+
+    /* music control */
+    .audio-controls{
+      display:flex;gap:8px;align-items:center;justify-content:flex-end;margin-top:6px;
+    }
+    .audio-controls button{padding:8px 10px;border-radius:8px;border:0;background:var(--accent);color:#fff;cursor:pointer}
+
+    /* ---------------------------
+       Main region (Hindi only) - accessibility
+       --------------------------- */
+    main{
+      margin-top:20px;
+      background:var(--card);
+      padding:18px;
+      border-radius:10px;
+      box-shadow:0 8px 18px rgba(33,33,33,.05);
+    }
+    main h1{margin-top:0;font-family:"Noto Sans Devanagari", "Mangal", serif}
+    .poem{line-height:1.8;font-size:18px;font-family:"Noto Sans Devanagari", "Mangal", serif;color:#111}
+    .nav-button{display:inline-block;margin-top:16px;padding:10px 14px;border-radius:8px;border:0;background:var(--accent);color:#fff;font-size:16px;cursor:pointer}
+
+    /* responsive */
+    @media (max-width:640px){
+      .carousel{height:220px}
+      .poem{font-size:16px}
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Skip-to-content link: jumps directly to main content region -->
+  <a href="#main-region" class="skip-link">Skip to content</a>
+
+  <div class="container" role="document">
+
+    <!-- Header: Carousel & Audio (all labels/comments in English) -->
+    <header aria-labelledby="page-title">
+      <h2 id="page-title" style="margin:0 0 6px 0;font-size:20px">Radha Krishna — Janmashtami Presentation</h2>
+
+      <!-- Carousel region: contains 4 slides. Replace image src values with your own images. -->
+      <section class="carousel" id="carousel" aria-roledescription="carousel" aria-label="Slideshow of four images">
+        <!-- Slides wrapper -->
+        <div class="slides" id="slides">
+          <!-- Slide 1 -->
+          <div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 1 of 4">
+            <!-- Replace with your image path or URL -->
+            <img src="radhay1.png" alt="Mata Pita Ka Prem">
+            <div class="caption">Slide 1</div>
+          </div>
+
+          <!-- Slide 2 -->
+          <div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 2 of 4">
+            <img src="radhay2.png" alt="Glory of radha rani">
+            <div class="caption">Slide 2</div>
+          </div>
+
+          <!-- Slide 3 -->
+          <div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 3 of 4">
+            <img src="radhay3.png" alt="Bal leelay">
+            <div class="caption">Slide 3</div>
+          </div>
+
+          <!-- Slide 4 -->
+          <div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 4 of 4">
+            <img src="radhay4.png" alt="Devine love">
+            <div class="caption">Slide 4</div>
+          </div>
+        </div>
+
+        <!-- Previous / Next controls -->
+        <div class="controls" aria-hidden="false">
+          <button id="prevBtn" aria-label="Previous slide">◀</button>
+          <div class="indicators" id="indicators" role="tablist" aria-label="Slide indicators">
+            <div class="indicator" role="tab" tabindex="0" aria-selected="true" aria-controls="slide-1"></div>
+            <div class="indicator" role="tab" tabindex="0" aria-selected="false" aria-controls="slide-2"></div>
+            <div class="indicator" role="tab" tabindex="0" aria-selected="false" aria-controls="slide-3"></div>
+            <div class="indicator" role="tab" tabindex="0" aria-selected="false" aria-controls="slide-4"></div>
+          </div>
+          <button id="nextBtn" aria-label="Next slide">▶</button>
+        </div>
+      </section>
+
+      <!-- Audio controls (background music) -->
+      <div class="audio-controls" aria-hidden="false">
+        <!-- Note: Replace 'background-music.mp3' with your music file or URL.
+             For autoplay policies: most browsers block autoplay with sound.
+             We start muted; user can unmute with the button below. -->
+        <audio id="bgAudio" loop preload="auto" src="ja.mp3" aria-hidden="true"></audio>
+        <button id="muteToggle" aria-pressed="true" title="Toggle audio">Unmute</button>
+        <div style="color:var(--muted);font-size:13px">Tip: Click "Unmute" to play music (browser permissions may apply)</div>
+      </div>
+    </header>
+
+    <!-- Main region: THIS CONTENT IS IN HINDI ONLY (user requested). -->
+    <main id="main-region" tabindex="-1" aria-labelledby="main-heading" role="main">
+      <!-- Comment: Main region contains the entire Hindi message/poem -->
+      <h1 id="main-heading">राधे राधे — जन्मोत्सव प्रस्तुति</h1>
+
+      <div class="poem" id="poem-content">
+        <!-- BEGIN HINDI MESSAGE (KEEP THIS BLOCK IN HINDI ONLY) -->
+        <p>राधे राधे गूंजे धरा, हरि जन्म महोत्सव आयो।<br>
+        नन्द भवन में उमंग उमड़, ब्रज बाला मनहर गायो॥</p>
+
+        <p>कारा में देवकी रोये, नभ में गगन सुघर गूंजा।<br>
+        पिता वसुदेव बने आधार, अंधेरे में दीपक पूँजा॥</p>
+
+        <p>काली रजनी में वर्षा-धार, सरयू की लहरें डोली।<br>
+        मुलाधार सुरभि सी रक्षा, योगमाया लीला बोली॥</p>
+
+        <p>गोकुल में गोकुल चंद खिले, बांसुरी मधुरिम गाती।<br>
+        माखन चुराए बाल मुकुंद, यशोदा मइया डांट सुनाती॥</p>
+
+        <p>नन्द बाबा की नीति सिखा, जीवन का गूढ़ उपदेश।<br>
+        सरल हृदय में ज्ञान भरे, कर्म पथ का सच्चा संदेश॥</p>
+
+        <p>देवकी का प्रेम अधूरा, फिर भी हृदय पूर्ण समर्पण।<br>
+        वसुदेव का त्याग अलौकिक, धर्म हेतु नित अर्पण॥</p>
+
+        <p>हर कण में कृष्ण का स्पर्श, जीवन का अनुपम गान।<br>
+        सकल लोक को समझा गए, त्याग-प्रेम का अमर विधान॥</p>
+
+        <p>कुरुक्षेत्र में अर्जुन विषाद, मोह में जग सारा डोला।<br>
+        गीता का गूढ़ उपदेश दिया, हरि वाणी अमृत बोला॥</p>
+
+        <p>"कर्म करो फल की चिंता नहीं", यही सनातन ज्ञान।<br>
+        आज भी हरि वचन जगाता, कालीयुग का सोया प्राण॥</p>
+
+        <p>आज मनुष्य मोह में फँसा, लोभ, ईर्ष्या और अभिमान।<br>
+        हरि लीला से सीखो सखा, बनो पुनः मानव महान॥</p>
+
+        <p>प्रेम, भक्ति और सत्य-पथ, हरि चरणों का संग।<br>
+        जो अपनाए कृष्ण मार्ग, मिटे जगत का दंगल-भंग॥</p>
+
+        <p>आओ मिलकर करें प्रणाम, राधा-श्याम की प्रीत अपनाएँ।<br>
+        मधुर वचनों की ज्योति जले, हम अध्यात्म-मार्ग को पाएँ॥</p>
+
+        <p>राधे राधे हरि नाम गूँजे, मन हो निर्मल, प्रेम सरिता।<br>
+        श्रीकृष्ण जन्मोत्सव बन जाए, जीवन की मधुरित गीता॥</p>
+
+        <p>मधुर वचनों की सरिता बही, मन में उठे अलौकिक पुकार।<br>
+        भक्ति की डोर थाम कर हम, चलें प्रभु के पावन द्वार।<br>
+        हर शब्द बने दीपक जैसा, हर भाव बने पथ का प्रकाश।<br>
+        श्रद्धा और प्रेम के संग में, होगा मन का निर्मल विकास।</p>
+
+        <p>आओ! हम सब संग चले, उस दिव्य पथ पर आगे बढ़ें।<br>
+        जहाँ राधे-श्याम का प्रेम, आत्मा को परम सत्य से जोड़ें।</p>
+        <!-- END HINDI MESSAGE -->
+      </div>
+
+      <!-- Navigation button: when clicked, goes to yatra.html (new page). -->
+      <button class="nav-button" id="yatraBtn" aria-label="Open Yatra page">Next: Yatra (yatra.html)</button>
+    </main>
+
+    <!-- Footer comments (English) -->
+    <footer style="margin-top:18px;color:var(--muted);font-size:13px">
+      <!-- Comment: Replace image/audio file paths, and optionally fine-tune timings below in the script. -->
+      <p>Note: Replace <code>images/slide1.jpg</code> ... and <code>audio/background-music.mp3</code> with your own files or absolute URLs.</p>
+    </footer>
+  </div>
+
+  <script>
+    /* ---------------------------
+       Carousel + Audio JavaScript
+       All comments in English
+       --------------------------- */
+
+    (function(){
+      const slidesEl = document.getElementById('slides');
+      const indicators = Array.from(document.querySelectorAll('.indicator'));
+      const prevBtn = document.getElementById('prevBtn');
+      const nextBtn = document.getElementById('nextBtn');
+      const bgAudio = document.getElementById('bgAudio');
+      const muteToggle = document.getElementById('muteToggle');
+      const yatraBtn = document.getElementById('yatraBtn');
+
+      const total = slidesEl.children.length;
+      let index = 0;
+      let autoplay = true;
+      let intervalMs = 4500;
+      let timer = null;
+
+      function goTo(i, animate = true){
+        index = (i + total) % total;
+        if(!animate) {
+          slidesEl.style.transition = 'none';
+        } else {
+          slidesEl.style.transition = '';
+        }
+        slidesEl.style.transform = `translateX(-${index * 100}%)`;
+        updateIndicators();
+        // re-enable transition after a frame if turned off
+        if(!animate){
+          requestAnimationFrame(()=>{ slidesEl.style.transition = ''; });
+        }
+      }
+
+      function updateIndicators(){
+        indicators.forEach((ind, idx) => {
+          const selected = idx === index;
+          ind.setAttribute('aria-selected', String(selected));
+          ind.setAttribute('aria-current', selected ? 'true' : 'false');
+        });
+      }
+
+      function next(){ goTo(index+1) }
+      function prev(){ goTo(index-1) }
+
+      // autoplay control
+      function startAutoplay(){
+        stopAutoplay();
+        timer = setInterval(()=>{ next(); }, intervalMs);
+      }
+      function stopAutoplay(){
+        if(timer){ clearInterval(timer); timer = null; }
+      }
+
+      // event listeners
+      nextBtn.addEventListener('click', ()=>{
+        next(); stopAutoplay();
+      });
+      prevBtn.addEventListener('click', ()=>{
+        prev(); stopAutoplay();
+      });
+
+      // indicators clickable + keyboard
+      indicators.forEach((ind, i) => {
+        ind.addEventListener('click', ()=>{ goTo(i); stopAutoplay(); });
+        ind.addEventListener('keydown', (e)=>{
+          if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); goTo(i); stopAutoplay(); }
+        });
+      });
+
+      // keyboard support for left/right arrows
+      document.addEventListener('keydown', (e)=>{
+        if(e.key === 'ArrowLeft'){ prev(); stopAutoplay(); }
+        if(e.key === 'ArrowRight'){ next(); stopAutoplay(); }
+      });
+
+      // pause autoplay on focus / hover for accessibility
+      document.getElementById('carousel').addEventListener('mouseover', stopAutoplay);
+      document.getElementById('carousel').addEventListener('mouseout', startAutoplay);
+      document.getElementById('carousel').addEventListener('focusin', stopAutoplay);
+      document.getElementById('carousel').addEventListener('focusout', startAutoplay);
+
+      // Start autoplay if desired
+      if(autoplay) startAutoplay();
+
+      // Audio controls:
+      // Start audio muted (common for autoplay restrictions). User toggles to unmute.
+      bgAudio.muted = true;
+      bgAudio.volume = 0.7;
+
+      function updateMuteButton(){
+        if(bgAudio.muted){
+          muteToggle.textContent = 'Unmute';
+          muteToggle.setAttribute('aria-pressed','true');
+        } else {
+          muteToggle.textContent = 'Mute';
+          muteToggle.setAttribute('aria-pressed','false');
+        }
+      }
+      updateMuteButton();
+
+      muteToggle.addEventListener('click', ()=>{
+        // If audio not playing yet, attempt to play
+        if(bgAudio.paused){
+          const playPromise = bgAudio.play();
+          // play may return a promise; handle silently
+          if(playPromise && typeof playPromise.then === 'function'){
+            playPromise.catch(()=>{/* autoplay prevented */});
+          }
+        }
+        bgAudio.muted = !bgAudio.muted;
+        updateMuteButton();
+      });
+
+      // yatra button navigates to yatra.html in same folder
+      yatraBtn.addEventListener('click', ()=>{
+        window.location.href = 'yatra.html';
+      });
+
+      // Make main region focusable for "Skip to content" link
+      const mainRegion = document.getElementById('main-region');
+      document.querySelector('a.skip-link').addEventListener('click', function(){
+        // small delay to ensure browser scrolls, then focus
+        setTimeout(()=> mainRegion.focus(), 40);
+      });
+
+      // Set initial slide position (no animation)
+      goTo(0,false);
+
+      // In case user wants reduced motion preference, respect it
+      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if(prefersReduced){
+        // stop autoplay and remove transitions
+        stopAutoplay();
+        slidesEl.style.transition = 'none';
+      }
+
+      // Optional: pause audio when page is hidden
+      document.addEventListener('visibilitychange', ()=>{
+        if(document.hidden){
+          bgAudio.pause();
+        } else if(!bgAudio.muted){
+          // try to resume if unmuted
+          bgAudio.play().catch(()=>{ /* ignore */ });
+        }
+      });
+
+    })();
+  </script>
+</body>
+</html>

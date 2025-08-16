@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sampurna Gita Yatra</title>
+
+  <style>
+    /* Global Page Styling */
+    body {
+      font-family: "Noto Sans Devanagari", "Arial", sans-serif; /* Devanagari font with fallback */
+      margin: 0;
+      background: #fafafa;
+      color: #222;
+    }
+
+    /* Accessibility: Skip to content link (appears when tabbing) */
+    .skip-link {
+      position: absolute;
+      top: -40px; /* Hidden above the page */
+      left: 0;
+      background: #000;
+      color: #fff;
+      padding: 8px;
+      z-index: 100;
+    }
+    .skip-link:focus {
+      top: 0; /* Becomes visible when focused */
+    }
+
+    /* Header Section */
+    header {
+      background: #673ab7; /* Purple theme */
+      color: #fff;
+      text-align: center;
+      padding: 1rem;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 1.8rem;
+    }
+
+    /* Carousel Container */
+    .carousel {
+      position: relative;
+      max-width: 100%;
+      overflow: hidden; /* Hide slides outside frame */
+    }
+    .slides {
+      display: flex; /* Place all images in a row */
+      transition: transform 0.5s ease; /* Smooth slide animation */
+    }
+    .slides img {
+      width: 100%; /* Each image fills carousel */
+      max-height: 400px;
+      object-fit: cover; /* Maintain aspect ratio */
+    }
+
+    /* Carousel navigation buttons */
+    .carousel button {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%); /* Vertically centered */
+      background: rgba(0,0,0,0.5); /* Semi-transparent background */
+      color: #fff;
+      border: none;
+      padding: 0.5rem;
+      cursor: pointer;
+    }
+    .carousel button:focus {
+      outline: 2px solid yellow; /* Accessibility focus */
+    }
+    .prev {
+      left: 10px;
+    }
+    .next {
+      right: 10px;
+    }
+
+    /* Music Control Button */
+    .music-control {
+      text-align: center;
+      margin: 1rem 0;
+    }
+    .music-control button {
+      padding: 0.5rem 1rem;
+      background: #673ab7;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .music-control button:focus {
+      outline: 2px solid yellow;
+    }
+
+    /* Main Content Section */
+    main {
+      padding: 1rem;
+      max-width: 900px;
+      margin: auto; /* Centered content */
+    }
+    section {
+      margin-bottom: 2rem;
+    }
+    h2 {
+      color: #4a148c;
+      margin-top: 1rem;
+    }
+
+    /* Shlok formatting */
+    .shlok {
+      font-weight: bold;
+      margin: 0.5rem 0;
+    }
+
+    /* Kavya (Poetic lines) */
+    .kavya {
+      font-style: italic;
+      background: #f3e5f5; /* Light purple background */
+      padding: 0.5rem;
+      border-radius: 6px;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Accessibility: Skip directly to main content -->
+  <a href="#maincontent" class="skip-link">Skip to main content</a>
+
+  <!-- Page Header -->
+  <header role="banner">
+    <h1>Sampurna Gita Yatra</h1>
+  </header>
+
+  <!-- Carousel Section (Poster Slideshow) -->
+  <div class="carousel" aria-label="Gita Yoga Poster Slideshow">
+    <div class="slides">
+      <!-- Each image represents a Gita chapter theme -->
+      <img src="geeta1.png" alt="Sankhya Yoga Poster"/>
+      <img src="geeta2.png" alt="Karma Yoga Poster"/>
+      <img src="geeta3.png" alt="Jnana Yoga Poster"/>
+      <img src="geeta4.png" alt="Dhyana Yoga Poster"/>
+      <img src="geeta5.png" alt="Bhakti Yoga Poster"/>
+      <img src="geeta6.png" alt="Vishvarupa Darshan Yoga Poster"/>
+      <img src="geeta7.png" alt="Kshetra-Kshetragya Viveka Yoga Poster"/>
+      <img src="geeta8.png" alt="Purushottama Yoga Poster"/>
+      <img src="geeta9.png" alt="Moksha Sannyasa Yoga Poster"/>
+    </div>
+    <!-- Navigation buttons -->
+    <button class="prev" aria-label="Previous">❮</button>
+    <button class="next" aria-label="Next">❯</button>
+  </div>
+
+  <!-- Background Music Control -->
+  <div class="music-control">
+    <button id="musicBtn" aria-pressed="false">🔇 Play Music</button>
+    <audio id="bgMusic" loop>
+      <source src="shlok.mp3" type="audio/mpeg"/>
+    </audio>
+  </div>
+
+  <!-- Main Content Section (Hindi/Sanskrit with explanations) -->
+  <main id="maincontent" role="main" lang="hi">
+    <!-- Example: Sankhya Yoga -->
+    <h2>सांख्य योग – कर्म का आरंभ</h2>
+    <p class="shlok">कर्मण्येवाधिकारस्ते मा फलेषु कदाचन॥</p>
+    <p>भावार्थ: कर्म करने का ही तेरा अधिकार है, फल पर नहीं।</p>
+    <p>कलियुग उदाहरण: नौकरी-पढ़ाई में लोग केवल अंक और वेतन के पीछे भागते हैं, पर फल पर आसक्ति ही दुख का कारण है।</p>
+    <p class="kavya">कर्म कर, न फल की आशा...</p>
+
+    <!-- Example: Karma Yoga -->
+    <h2>कर्म योग – कर्तव्य की पुकार</h2>
+    <p class="shlok">तस्मादसक्तः सततं कार्यं कर्म समाचर॥</p>
+    <p>भावार्थ: आसक्ति रहित होकर अपना कर्तव्य करो।</p>
+    <p>कलियुग उदाहरण: महामारी में डॉक्टरों का निस्वार्थ कर्म ही सच्चा कर्मयोग है।</p>
+    <p class="kavya">कर्तव्य करो निरंतर प्यारे...</p>
+
+    <!-- Example: Jnana Yoga -->
+    <h2>ज्ञान योग – अवतरण का रहस्य</h2>
+    <p class="shlok">यदा यदा हि धर्मस्य...</p>
+    <p>भावार्थ: धर्म की हानि पर भगवान अवतरित होते हैं।</p>
+    <p class="kavya">जब-जब धर्म गिरे जग में...</p>
+
+    <!-- Example: Dhyana Yoga -->
+    <h2>ध्यान योग – मन का सारथी</h2>
+    <p class="shlok">बन्धुरात्मात्मनस्तस्य...</p>
+    <p>भावार्थ: जीता हुआ मन मित्र है, हारा हुआ शत्रु।</p>
+    <p class="kavya">मन जीता तो मित्र हमारा...</p>
+
+    <!-- Example: Bhakti Yoga -->
+    <h2>भक्ति योग – शरणागति का गीत</h2>
+    <p class="shlok">अनन्याश्चिन्तयन्तो मां...</p>
+    <p>भावार्थ: जो भक्त अनन्य भाव से भजते हैं...</p>
+    <p class="kavya">जो हरि नाम निरंतर गाते...</p>
+
+    <!-- Example: Vishvarupa Darshan Yoga -->
+    <h2>विश्व रूप दर्शन योग – अद्भुत अनुभव</h2>
+    <p class="shlok">भक्त्या त्वनन्यया शक्य...</p>
+    <p>भावार्थ: भगवान का दर्शन केवल अनन्य भक्ति से संभव है।</p>
+    <p class="kavya">भक्ति बिना न दर्शन होगा...</p>
+
+    <!-- Example: Kshetra-Kshetragya Viveka Yoga -->
+    <h2>क्षेत्र-क्षेत्रज्ञ विवेक योग – साक्षी परमात्मा</h2>
+    <p class="shlok">उपद्रष्टानुमन्ता च...</p>
+    <p>भावार्थ: देह में स्थित परमात्मा ही साक्षी...</p>
+    <p class="kavya">शरीर में रहता परमात्मा प्यारा...</p>
+
+    <!-- Example: Purushottama Yoga -->
+    <h2>पुरुषोत्तम योग – परम धाम</h2>
+    <p class="shlok">न तद्भासयते सूर्यो...</p>
+    <p>भावार्थ: परम धाम सूर्य, चंद्र, अग्नि से रहित है।</p>
+    <p class="kavya">न सूरज, न चाँद, न अग्नि वहाँ...</p>
+
+    <!-- Example: Moksha Sannyasa Yoga -->
+    <h2>मोक्ष संन्यास योग – अंतिम शरण</h2>
+    <p class="shlok">सर्वधर्मान्परित्यज्य...</p>
+    <p>भावार्थ: सब धर्म छोड़कर मेरी शरण आओ...</p>
+    <p class="kavya">त्याग सब कर्म, शरण में आओ...</p>
+
+    <!-- Final Summary -->
+    <section aria-label="Samagra Bhava">
+      <h2>समग्र भाव</h2>
+      <p>गीता का यह पथ आज भी उतना ही जीवंत है जितना महाभारत में था। कलियुग की हर समस्या का समाधान गीता में है।</p>
+    </section>
+  </main>
+
+  <script>
+    /* === Carousel Logic === */
+    const slides = document.querySelector('.slides');
+    const slideImages = document.querySelectorAll('.slides img');
+    let index = 0; // Tracks current slide
+
+    // Next button event
+    document.querySelector('.next').addEventListener('click', () => {
+      index = (index + 1) % slideImages.length; // Loop back to first image
+      slides.style.transform = `translateX(${-index * 100}%)`; // Shift slides
+    });
+
+    // Previous button event
+    document.querySelector('.prev').addEventListener('click', () => {
+      index = (index - 1 + slideImages.length) % slideImages.length; // Wrap around
+      slides.style.transform = `translateX(${-index * 100}%)`;
+    });
+
+    /* === Music Toggle Logic === */
+    const music = document.getElementById("bgMusic");
+    const musicBtn = document.getElementById("musicBtn");
+    let playing = false; // Track music state
+
+    musicBtn.addEventListener("click", () => {
+      if (!playing) {
+        music.play(); // Play background music
+        musicBtn.textContent = "🔊 Pause Music"; // Update button label
+        musicBtn.setAttribute("aria-pressed","true"); // Accessibility update
+      } else {
+        music.pause(); // Pause music
+        musicBtn.textContent = "🔇 Play Music";
+        musicBtn.setAttribute("aria-pressed","false");
+      }
+      playing = !playing; // Toggle state
+    });
+  </script>
+</body>
+</html>
